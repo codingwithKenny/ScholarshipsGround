@@ -101,102 +101,157 @@ export default async function Home() {
       {/* Navbar */}
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-blue-50 to-teal-50 py-32 px-6 md:px-12 overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
-          <div className="absolute bg-blue-200/20 w-72 h-72 rounded-full -top-16 -left-16 animate-pulse-slow"></div>
-          <div className="absolute bg-teal-200/20 w-96 h-96 rounded-full -bottom-32 -right-32 animate-pulse-slow"></div>
-          <div className="absolute bg-yellow-200/20 w-48 h-48 rounded-full top-1/2 left-1/4 animate-pulse-slow"></div>
-        </div>
+   
 
-        <div className="relative max-w-3xl mx-auto flex flex-col items-center text-center gap-8">
-          <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 leading-tight">
-            Discover Scholarships Worldwide
-          </h1>
-          <p className="text-lg md:text-xl text-gray-700 mb-8">
-            Verified undergraduate, masters, and PhD scholarships from trusted institutions globally.
-          </p>
-          {/* <div className="flex flex-col sm:flex-row gap-4 w-full px-4 sm:px-0">
-            <input
-              type="text"
-              placeholder="Search scholarships..."
-              className="flex-1 px-5 py-4 rounded-lg text-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400 shadow-md"
-            />
-            <button className="bg-gradient-to-r from-blue-950 to-teal-500 px-6 py-4 rounded-lg font-semibold shadow-lg hover:scale-105 transition text-white">
-              Search
-            </button>
-          </div> */}
-        </div>
-      </section>
+{/* Hero Section */}
+<section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-white to-teal-50 py-24 px-6 md:px-12">
 
-      {/* Featured Scholarships */}
- <section className="py-20 px-6 sm:px-12 lg:px-20 max-w-7xl mx-auto">
-  <h2 className="text-4xl font-bold mb-12 text-center text-gray-900">
-    Featured Scholarships
-  </h2>
-
-  {/* Grid: 3 cards per row on md+ screens */}
-  <div className="grid md:grid-cols-3 gap-6">
-    {scholarships.map((sch) => (
-      <div
-        key={sch.id}
-        className="flex bg-white  rounded-xl shadow hover:shadow-xl transition transform hover:-translate-y-1 overflow-hidden"
-      >
-        {/* Left: Image */}
-        <div className="w-32 h-32 flex-shrink-0 overflow-hidden">
-          <img
-            src={sch.image || "/default-scholarship.jpg"}
-            alt={sch.title}
-            className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
-          />
-        </div>
-
-        {/* Right: Content */}
-        <div className="flex-1 p-4 flex flex-col justify-between">
-          <div>
-            <h3 className="text-xs text-gray-900">
-              {sch.title}
-            </h3>
-            <p className="text-xs text-gray-500 mt-1 truncate">
-              {sch.country} | {sch.degree}
-            </p>
-            {/* <p className="text-xs text-gray-500 mt-1">
-              <span className="font-semibold">Deadline:</span>{" "}
-              {new Date(sch.deadline).toLocaleDateString()}
-            </p> */}
-           <p className="text-xs text-gray-500 mt-1">
-  <span className="font-semibold">Posted:</span>{" "}
-  {new Date(sch.createdAt).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  })}
-</p>
-          </div>
-
-          <div className="mt-3">
-            <Link
-              href={`/scholarships/${sch.slug}`}
-              className="inline-block bg-gradient-to-r from-blue-950 to-teal-500 px-4 py-2 rounded-full text-white text-sm shadow hover:scale-105 transition"
-            >
-              Read More
-            </Link>
-          </div>
-        </div>
-      </div>
-    ))}
+  {/* Background colour decorations */}
+  <div className="absolute inset-0 pointer-events-none overflow-hidden">
+    <div className="absolute -top-20 -left-20 h-80 w-80 rounded-full bg-blue-300/25 blur-3xl" />
+    <div className="absolute -bottom-24 -right-20 h-96 w-96 rounded-full bg-teal-300/30 blur-3xl" />
+    <div className="absolute top-1/3 left-1/4 h-48 w-48 rounded-full bg-yellow-200/30 blur-3xl" />
   </div>
 
-  {/* Load More Button */}
-  <div className="mt-8 text-center">
-  <Link
-    href="/scholarships"
-    className="bg-gradient-to-r from-blue-950 to-teal-500 text-white font-semibold px-6 py-3 rounded-lg shadow hover:scale-105 transition"
-  >
-    Load More
-  </Link>
-</div>
+  <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-7 text-center">
+    <span className="rounded-full border border-teal-200 bg-white/70 px-5 py-2 text-sm font-medium text-teal-800 shadow-sm">
+      Your gateway to global opportunities
+    </span>
+
+    <h1 className="max-w-4xl text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl md:text-6xl">
+      Discover Scholarships
+      <span className="block bg-gradient-to-r from-blue-950 via-blue-800 to-teal-500 bg-clip-text text-transparent">
+        Worldwide
+      </span>
+    </h1>
+
+    <p className="max-w-2xl text-base leading-8 text-gray-600 md:text-lg">
+      Explore fully funded undergraduate, master's and PhD scholarships,
+      internships and fellowships from trusted institutions around the world.
+    </p>
+
+    <form
+      action="/scholarships"
+      method="GET"
+      className="mt-3 flex w-full max-w-2xl flex-col gap-3 rounded-xl border border-gray-200/80 bg-white p-2 shadow-xl shadow-blue-900/5 sm:flex-row"
+    >
+      <input
+        type="text"
+        name="search"
+        placeholder="Search for scholarships, countries or opportunities..."
+        className="min-w-0 flex-1 rounded-lg px-5 py-3 text-sm text-gray-700 outline-none placeholder:text-gray-400"
+      />
+      <button
+        type="submit"
+        className="rounded-lg bg-gradient-to-r from-blue-950 to-teal-500 px-7 py-3 font-semibold text-white shadow-md transition hover:opacity-90"
+      >
+        Search Opportunities
+      </button>
+    </form>
+
+    <div className="flex flex-wrap justify-center gap-3 pt-2">
+      {[
+        { label: "Undergraduate", href: "/scholarships?degree=BSc" },
+        { label: "Masters", href: "/scholarships?degree=MSc" },
+        { label: "PhD", href: "/scholarships?degree=PhD" },
+        { label: "Fully Funded", href: "/scholarships?filter=Fully Funded" },
+      ].map((item) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          className="rounded-full border border-white bg-white/60 px-4 py-2 text-sm text-gray-700 shadow-sm transition hover:border-teal-300 hover:bg-white hover:text-teal-700"
+        >
+          {item.label}
+        </Link>
+      ))}
+    </div>
+  </div>
 </section>
+
+{/* Featured Scholarships */}
+<section className="relative bg-white px-6 pb-20 pt-16 sm:px-12 lg:px-20">
+
+  {/* Curved transition from hero */}
+  <div className="absolute -top-10 left-0 h-11 w-full overflow-hidden">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="h-full w-full">
+      <path
+        d="M0 0 H1440 V25 C1080 80 360 80 0 25 Z"
+        fill="white"
+      />
+    </svg>
+  </div>
+
+  <div className="relative mx-auto max-w-7xl">
+    <div className="mb-10 text-center">
+      <span className="text-sm font-semibold uppercase tracking-widest text-teal-600">
+        Explore opportunities
+      </span>
+      <h2 className="mt-3 text-3xl font-bold text-gray-900 md:text-4xl">
+        Featured Scholarships
+      </h2>
+      <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-gray-500 md:text-base">
+        Explore some of the latest opportunities available to students worldwide.
+      </p>
+    </div>
+
+    {/* Scholarship Grid */}
+    <div className="grid gap-6 md:grid-cols-3">
+      {scholarships.map((sch) => (
+        <div
+          key={sch.id}
+          className="flex overflow-hidden rounded-xl bg-white shadow transition hover:-translate-y-1 hover:shadow-xl"
+        >
+          <div className="h-32 w-32 flex-shrink-0 overflow-hidden">
+            <img
+              src={sch.image || "/default-scholarship.jpg"}
+              alt={sch.title}
+              className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+
+          <div className="flex flex-1 flex-col justify-between p-4">
+            <div>
+              <h3 className="text-xs font-semibold text-gray-900">
+                {sch.title}
+              </h3>
+              <p className="mt-1 truncate text-xs text-gray-500">
+                {sch.country} | {sch.degree}
+              </p>
+              <p className="mt-1 text-xs text-gray-500">
+                <span className="font-semibold">Posted:</span>{" "}
+                {new Date(sch.createdAt).toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
+            </div>
+
+            <div className="mt-3">
+              <Link
+                href={`/scholarships/${sch.slug}`}
+                className="inline-block rounded-full bg-gradient-to-r from-blue-950 to-teal-500 px-4 py-2 text-sm text-white shadow transition hover:scale-105"
+              >
+                Read More
+              </Link>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    {/* Load More */}
+    <div className="mt-10 text-center">
+      <Link
+        href="/scholarships"
+        className="inline-block rounded-lg bg-gradient-to-r from-blue-950 to-teal-500 px-7 py-3 font-semibold text-white shadow transition hover:scale-105"
+      >
+        Load More
+      </Link>
+    </div>
+  </div>
+</section>
+
 
       {/* Community & Trending / Popular */}
       
