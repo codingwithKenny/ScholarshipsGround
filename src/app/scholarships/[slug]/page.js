@@ -243,16 +243,18 @@ export default async function DetailPage({ params }) {
 
           {/* HERO */}
           <div className="bg-white rounded-2xl shadow-md overflow-hidden">
-            {item.image && (
-              <Image
-                src={item.image}
-                alt={item.title}
-                width={900}
-                height={400}
-                className="w-full h-72 object-cover"
-                unoptimized
-              />
-            )}
+           {item.image && (
+  <div className="w-full bg-gray-50 flex items-center justify-center">
+    <Image
+      src={item.image}
+      alt={item.title}
+      width={1200}
+      height={800}
+      className="w-full h-auto max-h-[480px] object-contain"
+      unoptimized
+    />
+  </div>
+)}
 
                          <div className="p-6">
               {/* BADGES */}
